@@ -1,0 +1,137 @@
+<!--
+  Paste this block into an Elementor HTML widget.
+  1. Upload the styles and script assets to your web host or WordPress child theme.
+  2. Replace the example host with the deployed application URL.
+  3. Add your WordPress origin to ALLOWED_ORIGINS in the private .env file.
+-->
+<link rel="stylesheet" href="https://your-api-domain.com/assets/styles/styles.css" />
+
+<section class="ec-wrapper" lang="es" aria-labelledby="ec-contact-title">
+  <div class="ec-card">
+    <header class="ec-card__header">
+      <span class="ec-badge">Formulario personalizado</span>
+      <h2 id="ec-contact-title" class="ec-card__title">Hablemos de tu proyecto</h2>
+      <p class="ec-card__subtitle">
+        Completa el formulario y nuestro equipo se pondrá en contacto contigo pronto.
+      </p>
+    </header>
+
+    <div
+      id="ec-form-status"
+      class="ec-status"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <form
+      id="ec-contact-form"
+      class="ec-form"
+      action="https://your-api-domain.com/api/save_contact.php"
+      method="POST"
+      data-endpoint="https://your-api-domain.com/api/save_contact.php"
+      novalidate
+    >
+      <div class="ec-field" data-field="name">
+        <div class="ec-field__header">
+          <label for="ec-name" class="ec-label">
+            Nombre <span class="ec-required" aria-hidden="true">*</span>
+          </label>
+        </div>
+        <input
+          type="text"
+          id="ec-name"
+          name="nombre"
+          class="ec-input"
+          placeholder="Ej. Ana García"
+          maxlength="100"
+          autocomplete="name"
+          required
+          aria-required="true"
+          aria-invalid="false"
+          aria-describedby="ec-error-name"
+        />
+        <p id="ec-error-name" class="ec-error-msg" role="alert" hidden></p>
+      </div>
+
+      <div class="ec-field" data-field="email">
+        <div class="ec-field__header">
+          <label for="ec-email" class="ec-label">
+            Correo electrónico <span class="ec-required" aria-hidden="true">*</span>
+          </label>
+        </div>
+        <input
+          type="email"
+          id="ec-email"
+          name="email"
+          class="ec-input"
+          placeholder="Ej. ana@empresa.com"
+          maxlength="150"
+          autocomplete="email"
+          inputmode="email"
+          required
+          aria-required="true"
+          aria-invalid="false"
+          aria-describedby="ec-error-email"
+        />
+        <p id="ec-error-email" class="ec-error-msg" role="alert" hidden></p>
+      </div>
+
+      <div class="ec-field ec-field--message" data-field="message">
+        <div class="ec-field__header">
+          <label for="ec-message" class="ec-label">
+            Mensaje <span class="ec-required" aria-hidden="true">*</span>
+          </label>
+        </div>
+
+        <div class="ec-textarea-wrap">
+          <div id="ec-message-tooltip" class="ec-tooltip" role="tooltip" aria-hidden="true">
+            <svg
+              class="ec-tooltip__icon"
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>No compartas datos sensibles</span>
+          </div>
+
+          <textarea
+            id="ec-message"
+            name="mensaje"
+            class="ec-input ec-textarea"
+            placeholder="Cuéntanos brevemente en qué podemos ayudarte..."
+            rows="5"
+            maxlength="1000"
+            required
+            aria-required="true"
+            aria-invalid="false"
+            aria-describedby="ec-message-tooltip ec-error-message"
+          ></textarea>
+        </div>
+        <p id="ec-error-message" class="ec-error-msg" role="alert" hidden></p>
+      </div>
+
+      <div class="ec-actions">
+        <button type="submit" id="ec-submit-btn" class="ec-btn">
+          <span class="ec-btn__spinner" aria-hidden="true"></span>
+          <span class="ec-btn__label">Enviar</span>
+        </button>
+        <p class="ec-privacy-note">
+          Los campos marcados con <span class="ec-required">*</span> son obligatorios.
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script src="https://your-api-domain.com/assets/scripts/app.js" defer></script>

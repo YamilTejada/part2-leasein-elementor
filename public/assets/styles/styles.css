@@ -1,0 +1,323 @@
+/* Keep the embed independent of the host page's colors and typography. */
+.ec-preview-body {
+  margin: 0;
+  background: linear-gradient(180deg, #fff 45%, #fffcfa 100%);
+}
+
+.ec-preview-stage {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(1rem, 5vw, 4rem);
+  box-sizing: border-box;
+}
+
+.ec-wrapper {
+  --ec-surface: #fff;
+  --ec-muted-surface: #f6f7f9;
+  --ec-border: #dedfe4;
+  --ec-control-border: #c8cbd3;
+  --ec-accent: #fe5000;
+  --ec-accent-hover: #ed4900;
+  --ec-accent-ink: #a43508;
+  --ec-text: #171a23;
+  --ec-muted: #555d6c;
+  --ec-placeholder: #626a77;
+  --ec-error: #b42318;
+  --ec-error-surface: #fff4f2;
+  --ec-success: #17593c;
+  --ec-success-surface: #eff8f1;
+  --ec-radius-card: 16px;
+  --ec-radius-control: 10px;
+  --ec-transition: 160ms ease;
+
+  width: 100%;
+  max-width: 710px;
+  margin-inline: auto;
+  font-family: "Montserrat", "Avenir Next", "Century Gothic", "Segoe UI", sans-serif;
+  color: var(--ec-text);
+  line-height: 1.5;
+  color-scheme: light;
+}
+
+.ec-wrapper,
+.ec-wrapper *,
+.ec-wrapper *::before,
+.ec-wrapper *::after {
+  box-sizing: border-box;
+}
+
+.ec-wrapper ::selection {
+  background: #ffdfcc;
+  color: var(--ec-text);
+}
+
+.ec-card {
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid var(--ec-border);
+  border-radius: var(--ec-radius-card);
+  background: var(--ec-surface);
+}
+
+.ec-card__header {
+  margin-block-end: clamp(1.5rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.ec-badge {
+  display: none;
+}
+
+.ec-card__title {
+  margin: 0 0 0.65rem;
+  color: var(--ec-text);
+  font-size: clamp(1.75rem, 4.8vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ec-card__subtitle {
+  max-width: 43ch;
+  margin: 0 auto;
+  color: var(--ec-muted);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.ec-status {
+  margin-block-end: 1.25rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--ec-radius-control);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.ec-status--success {
+  background: var(--ec-success-surface);
+  color: var(--ec-success);
+}
+
+.ec-status--error {
+  background: var(--ec-error-surface);
+  color: var(--ec-error);
+}
+
+.ec-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.ec-field {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.ec-field--message,
+.ec-actions {
+  grid-column: 1 / -1;
+}
+
+.ec-label {
+  color: var(--ec-text);
+  font-size: 0.925rem;
+  font-weight: 700;
+}
+
+.ec-required {
+  color: var(--ec-accent-ink);
+}
+
+.ec-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--ec-control-border);
+  border-radius: var(--ec-radius-control);
+  background: var(--ec-surface);
+  color: var(--ec-text);
+  caret-color: var(--ec-accent-ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color var(--ec-transition);
+}
+
+.ec-input::placeholder {
+  color: var(--ec-placeholder);
+  opacity: 1;
+}
+
+.ec-input:hover {
+  border-color: var(--ec-muted);
+}
+
+.ec-input:focus {
+  border-color: var(--ec-accent-ink);
+  outline: 2px solid var(--ec-accent-ink);
+  outline-offset: 1px;
+}
+
+.ec-input--error,
+.ec-input--error:hover,
+.ec-input--error:focus {
+  border-color: var(--ec-error);
+  background: var(--ec-error-surface);
+  outline-color: var(--ec-error);
+}
+
+.ec-error-msg {
+  margin: 0;
+  color: var(--ec-error);
+  font-size: 0.875rem;
+}
+
+.ec-status[hidden],
+.ec-error-msg[hidden] {
+  display: none;
+}
+
+.ec-textarea-wrap {
+  position: relative;
+}
+
+/* Reserve space for the floating hint so it cannot cover typed text. */
+.ec-textarea {
+  min-height: 152px;
+  padding-block-end: 3.75rem;
+  resize: vertical;
+}
+
+.ec-tooltip {
+  position: absolute;
+  inset-inline-end: 1.125rem;
+  inset-block-end: 0.65rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.9rem);
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  background: var(--ec-muted-surface);
+  color: var(--ec-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ec-transition);
+}
+
+.ec-tooltip--visible {
+  opacity: 1;
+}
+
+.ec-tooltip__icon {
+  flex: none;
+  color: var(--ec-accent-ink);
+}
+
+.ec-actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  margin-block-start: 0.2rem;
+}
+
+.ec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 10.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  border: 0;
+  border-radius: var(--ec-radius-control);
+  background: var(--ec-accent);
+  color: var(--ec-text);
+  box-shadow: 0 6px 14px #fe500023;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--ec-transition), box-shadow var(--ec-transition);
+}
+
+.ec-btn:hover:not(:disabled) {
+  background: var(--ec-accent-hover);
+}
+
+.ec-btn:active:not(:disabled) {
+  box-shadow: none;
+}
+
+.ec-btn:focus-visible {
+  outline: 2px solid var(--ec-accent-ink);
+  outline-offset: 3px;
+}
+
+.ec-btn:disabled {
+  cursor: wait;
+  box-shadow: none;
+}
+
+.ec-btn__spinner {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #171a2355;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ec-spin 0.7s linear infinite;
+}
+
+.ec-btn--loading .ec-btn__spinner {
+  display: inline-block;
+}
+
+@keyframes ec-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ec-privacy-note {
+  margin: 0;
+  color: var(--ec-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .ec-preview-stage {
+    align-items: start;
+  }
+
+  .ec-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .ec-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-input,
+  .ec-btn,
+  .ec-tooltip {
+    transition: none;
+  }
+
+  .ec-btn__spinner {
+    animation: none;
+  }
+}
