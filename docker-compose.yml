@@ -1,0 +1,41 @@
+services:
+  web:
+    build: .
+    container_name: ec-web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: elementor_form_db
+      DB_USER: app_user
+      DB_PASS: app_pass_local
+      APP_TIMEZONE: America/Lima
+      APP_DEBUG: "true"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: ec-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: elementor_form_db
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: app_pass_local
+      MYSQL_ROOT_PASSWORD: root_pass_local
+    ports:
+      - "3306:3306"
+    volumes:
+      - ec_mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_pass_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ec_mysql_data:
