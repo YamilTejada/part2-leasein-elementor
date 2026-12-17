@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.log
+/tmp/
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+vendor/
+node_modules/
+*.zip
