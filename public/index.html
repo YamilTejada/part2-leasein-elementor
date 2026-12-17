@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<!--
+  This is a responsive contact form designed to simulate a custom Elementor block.
+  Visitors can enter their name, email, and message. The PHP endpoint validates the submission and saves it to MySQL.
+  The interface is in Spanish. -->
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Formulario de contacto adaptable para Elementor con validación, ayuda flotante y almacenamiento en MySQL." />
+  <title>Contacto | Formulario personalizado</title>
+  <link rel="stylesheet" href="assets/styles/styles.css" />
+</head>
+
+<body class="ec-preview-body">
+
+  <main class="ec-preview-stage">
+    <section class="ec-wrapper" aria-labelledby="ec-contact-title">
+      <div class="ec-card">
+        <header class="ec-card__header">
+          <span class="ec-badge">Formulario personalizado</span>
+          <h1 id="ec-contact-title" class="ec-card__title">Hablemos de tu proyecto</h1>
+          <p class="ec-card__subtitle">
+            Completa el formulario y nuestro equipo se pondrá en contacto contigo pronto.
+          </p>
+        </header>
+
+        <div
+          id="ec-form-status"
+          class="ec-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <form
+          id="ec-contact-form"
+          class="ec-form"
+          action="api/save_contact.php"
+          method="POST"
+          data-endpoint="api/save_contact.php"
+          novalidate
+        >
+          <div class="ec-field" data-field="name">
+            <div class="ec-field__header">
+              <label for="ec-name" class="ec-label">
+                Nombre <span class="ec-required" aria-hidden="true">*</span>
+              </label>
+            </div>
+            <input
+              type="text"
+              id="ec-name"
+              name="nombre"
+              class="ec-input"
+              placeholder="Ej. Ana García"
+              maxlength="100"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="ec-error-name"
+            />
+            <p id="ec-error-name" class="ec-error-msg" role="alert" hidden></p>
+          </div>
+
+          <div class="ec-field" data-field="email">
+            <div class="ec-field__header">
+              <label for="ec-email" class="ec-label">
+                Correo electrónico <span class="ec-required" aria-hidden="true">*</span>
+              </label>
+            </div>
+            <input
+              type="email"
+              id="ec-email"
+              name="email"
+              class="ec-input"
+              placeholder="Ej. ana@empresa.com"
+              maxlength="150"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-required="true"
+              aria-invalid="false"
+              aria-describedby="ec-error-email"
+            />
+            <p id="ec-error-email" class="ec-error-msg" role="alert" hidden></p>
+          </div>
+
+          <div class="ec-field ec-field--message" data-field="message">
+            <div class="ec-field__header">
+              <label for="ec-message" class="ec-label">
+                Mensaje <span class="ec-required" aria-hidden="true">*</span>
+              </label>
+            </div>
+
+            <div class="ec-textarea-wrap">
+              <div
+                id="ec-message-tooltip"
+                class="ec-tooltip"
+                role="tooltip"
+                aria-hidden="true"
+              >
+                <svg
+                  class="ec-tooltip__icon"
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>No compartas datos sensibles</span>
+              </div>
+
+              <textarea
+                id="ec-message"
+                name="mensaje"
+                class="ec-input ec-textarea"
+                placeholder="Cuéntanos brevemente en qué podemos ayudarte..."
+                rows="5"
+                maxlength="1000"
+                required
+                aria-required="true"
+                aria-invalid="false"
+                aria-describedby="ec-message-tooltip ec-error-message"
+              ></textarea>
+            </div>
+            <p id="ec-error-message" class="ec-error-msg" role="alert" hidden></p>
+          </div>
+
+          <div class="ec-actions">
+            <button type="submit" id="ec-submit-btn" class="ec-btn">
+              <span class="ec-btn__spinner" aria-hidden="true"></span>
+              <span class="ec-btn__label">Enviar</span>
+            </button>
+            <p class="ec-privacy-note">
+              Los campos marcados con <span class="ec-required">*</span> son obligatorios.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/scripts/app.js" defer></script>
+
+</body>
+</html>
